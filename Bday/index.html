@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Nithinuuuu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* The Opening Text - Now perfectly still */
+        #opener {
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 100;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(255,255,255,0.6);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: 2px solid white;
+            transition: opacity 0.5s; /* Only fades out when clicked */
+        }
+
+        /* Main Birthday Card */
+        .container {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 60px;
+            width: 85%;
+            max-width: 1000px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            z-index: 10;
+            animation: appear 1.2s ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .content-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .text-side {
+            flex: 1.2;
+            text-align: left;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .photo-side img {
+            width: 350px;
+            height: 350px;
+            border-radius: 25px;
+            border: 12px solid white;
+            object-fit: cover;
+            transform: rotate(2deg);
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -200px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            animation: floatUp 10s infinite ease-in;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-130vh) rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="opener" onclick="startShow()">click it Bega hange volume kodu</div>
+
+    <div class="container" id="mainContent">
+        <h1>Happy Birthday Nithinuuu</h1>
+        
+        <div class="content-flex">
+            <div class="text-side">
+                <p>"Thank you for being such a valuable person to me. You will always be my go to girl bestie adhke this girly theme. You deserve all the love and happiness, happy Birthday again mental"</p>
+            </div>
+            
+            <div class="photo-side">
+               <img src="pic.jpg" alt="Nithin">
+            </div>
+        </div>
+    </div>
+
+    <audio id="song"><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function startShow() {
+            document.getElementById('song').play();
+            document.getElementById('opener').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            setInterval(createBalloon, 500);
+        }
+
+        function createBalloon() {
+            const colors = ['#FFD700', '#FF69B4', '#00BFFF', '#ADFF2F', '#FF4500', '#FFFFFF'];
+            const b = document.createElement("div");
+            b.className = "balloon";
+            b.style.left = Math.random() * 100 + "vw";
+            b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 10000);
+        }
+    </script>
+</body>
+</html>
